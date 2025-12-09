@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: talent_garden_backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: talent_garden_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=talent_garden
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=secret
+    ports:
+      # پورت بیرونی را عوض کردم به 5435 که اگر پورت 5432 ویندوز پر بود، تداخل نکند
+      - "5435:5432"
+    healthcheck:
+      # تست ساده‌تر
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s       # هر 10 ثانیه چک کن (به جای 5)
+      timeout: 5s
+      retries: 10         # 10 بار تلاش کن (یعنی جمعا 100 ثانیه وقت دارد)
+      start_period: 30s   # 30 ثانیه اول اصلا چک نکن تا دیتابیس ساخته شود
+
+volumes:
+  postgres_data:

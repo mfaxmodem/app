@@ -1,0 +1,16 @@
+/* assets/css/admin_font.css */
+
+/* 1. تعریف فونت */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/static/fonts/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 2. اعمال فونت به همه جا (بدون دستکاری جهت) */
+body, h1, h2, h3, h4, h5, h6, 
+.brand-link, .nav-link, .btn, table, th, td, span, div, p, input, select, textarea,
+.main-header, .sidebar {
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+}
